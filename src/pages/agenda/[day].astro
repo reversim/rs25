@@ -29,7 +29,7 @@ export async function getStaticPaths() {
 const { currentDay, availableDays } = Astro.props;
 ---
 
-<Layout havePadding={false}>
+<Layout havePadding={false} title={`Agenda, ${currentDay.slug}`}>
   <div class="agenda-container">
     <AgendaHero currentDay={currentDay} />
 

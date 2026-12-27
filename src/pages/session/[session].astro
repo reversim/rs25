@@ -109,7 +109,7 @@ const categoryColor = getTalkCategoryColor(session);
 const track = getTrackName(session);
 ---
 
-<Layout>
+<Layout title={title} description={description || undefined}>
   <BackButton backToText="Agenda" href="/agenda" />
   <div class="session-container">
     <h2>{title}</h2>
