@@ -49,7 +49,11 @@ links.map((link) => {
 const image = await getImage({ src: profilePicture, height: 500, width: 500 });
 ---
 
-<Layout havePaddingBottom={true}>
+<Layout
+  havePaddingBottom={true}
+  title={fullName}
+  description={bio || undefined}
+>
   <MemberPage
     type="speaker"
     socialList={socialLinks}

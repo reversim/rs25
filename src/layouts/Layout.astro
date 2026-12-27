@@ -8,9 +8,29 @@ interface Props {
   havePadding?: boolean;
   havePaddingBottom?: boolean;
   haveBG?: boolean;
+  title?: string;
+  description?: string;
 }
 
-const { havePadding = true, haveBG = false, havePaddingBottom = false } = Astro.props;
+const {
+  havePadding = true,
+  haveBG = false,
+  havePaddingBottom = false,
+  title,
+  description = "Reversim Summit 2025 is Israel’s leading community-driven tech conference, bringing together developers, product managers, and data scientists for top-tier content and networking.",
+} = Astro.props;
+
+const pageTitle = title ? `${title} | Reversim 2025` : "Reversim 2025";
+
+// Search results show about 160 characters.
+const flat = description.replace(/\s+/g, " ").trim();
+const pageDescription =
+  flat.length > 160 ? `${flat.slice(0, 157).replace(/\s+\S*$/, "")}...` : flat;
+
+// GitHub Pages serves every page with a trailing slash. The sitemap uses the same form.
+const pathname = Astro.url.pathname.replace(/\/*$/, "/");
+const isNotFound = pathname === "/404/";
+const canonicalUrl = new URL(pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -30,19 +50,18 @@ const { havePadding = true, haveBG = false, havePaddingBottom = false } = Astro.
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-montserrat" preload />
     <meta name="generator" content={Astro.generator} />
-    <title>Reversim 2025</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
 
-    <meta property="og:title" content="Reversim 2025" />
-    <meta
-      property="og:description"
-      content="Reversim Summit 2025 is Israel’s leading community-driven tech conference, bringing together developers, product managers, and data scientists for top-tier content and networking."
-    />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta
       property="og:image"
       content={`https://summit2025.reversim.com${STDImage.src}`}
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://summit2025.reversim.com/" />
+    <meta property="og:url" content={canonicalUrl} />
 
     <!-- Google tag (gtag.js) -->
     <script
@@ -68,4 +87,3 @@ const { havePadding = true, haveBG = false, havePaddingBottom = false } = Astro.
     </div>
   </body>
 </html>
-
